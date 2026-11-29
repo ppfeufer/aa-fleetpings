@@ -52,6 +52,8 @@ ______________________________________________________________________
   - [Webhook Verification](#webhook-verification)
   - [Default Embed Color](#default-embed-color)
 - [Changelog](#changelog)
+  - [4.2.0 - 2026-11-18](#420---2026-11-18)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -276,9 +278,19 @@ defined.
 
 **Default:** #FAA61A
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md](https://github.com/ppfeufer/aa-fleetpings/blob/master/CHANGELOG.md)
+### [4.2.0](https://github.com/ppfeufer/aa-fleetpings/compare/v4.1.2...v4.2.0) - 2026-11-18<a name="420---2026-11-18"></a>
+
+#### Removed<a name="removed"></a>
+
+- Fleet Commander from SRP link creation, as this field has been removed in AA-SRP v5.8.0
+
+See the [full changelog](https://github.com/ppfeufer/aa-fleetpings/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 

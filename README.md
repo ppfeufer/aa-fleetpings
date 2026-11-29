@@ -28,6 +28,7 @@ ______________________________________________________________________
   - [Discord Ping Examples](#discord-ping-examples)
     - [Pre-Ping](#pre-ping)
     - [Formup: NOW](#formup-now)
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Bare Metal Installation](#bare-metal-installation)
     - [Step 1: Install the App](#step-1-install-the-app)
@@ -73,6 +74,24 @@ ______________________________________________________________________
 #### Formup: NOW<a name="formup-now"></a>
 
 ![Discord Ping Example: Formup NOW](https://raw.githubusercontent.com/ppfeufer/aa-fleetpings/master/docs/images/discord-ping-formup-now.jpg "Discord Ping Example: Formup NOW")
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                             | Version constraint |
+| ------------------------------------------------------- | ------------------ |
+| Python                                                  | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.2,<6`         |
+| [dhooks-lite](https://pypi.org/project/dhooks-lite/)    | `>=0.6.1`          |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 

@@ -52,7 +52,7 @@ ______________________________________________________________________
   - [Webhook Verification](#webhook-verification)
   - [Default Embed Color](#default-embed-color)
 - [Changelog](#changelog)
-  - [4.2.0 - 2026-11-18](#420---2026-11-18)
+  - [4.3.0 - 2026-12-07](#430---2026-12-07)
     - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
@@ -89,7 +89,7 @@ ______________________________________________________________________
 
 | Requirement                                             | Version constraint |
 | ------------------------------------------------------- | ------------------ |
-| Python                                                  | `>=3.11,<3.15`     |
+| Python                                                  | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5.2,<6`         |
 | [dhooks-lite](https://pypi.org/project/dhooks-lite/)    | `>=0.6.1`          |
 
@@ -115,7 +115,7 @@ Make sure you're in the virtual environment (venv) of your Alliance Auth install
 Then install the latest version:
 
 ```bash
-pip install aa-fleetpings==4.2.0
+pip install aa-fleetpings==4.3.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings"></a>
@@ -144,7 +144,7 @@ Continue with the [common setup](#common-setup-steps) steps below.
 Add the app to your `conf/requirements.txt`:
 
 ```text
-aa-fleetpings==4.2.0
+aa-fleetpings==4.3.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings-1"></a>
@@ -201,7 +201,7 @@ Then run the following commands from your AA project directory (the one that
 contains `manage.py`).
 
 ```bash
-pip install aa-fleetpings==4.2.0
+pip install aa-fleetpings==4.3.0
 
 python manage.py collectstatic
 python manage.py migrate
@@ -214,7 +214,7 @@ Finally, restart your AA supervisor services.
 To update your existing installation of AA Fleet Pings, all you need to do is to update the respective line in your `conf/requirements.txt` file to the latest version.
 
 ```text
-aa-fleetpings==4.2.0
+aa-fleetpings==4.3.0
 ```
 
 Now rebuild your containers:
@@ -282,11 +282,11 @@ defined.
 
 ## Changelog<a name="changelog"></a>
 
-### [4.2.0](https://github.com/ppfeufer/aa-fleetpings/compare/v4.1.2...v4.2.0) - 2026-11-18<a name="420---2026-11-18"></a>
+### [4.3.0](https://github.com/ppfeufer/aa-fleetpings/compare/v4.2.0...v4.3.0) - 2026-12-07<a name="430---2026-12-07"></a>
 
 #### Removed<a name="removed"></a>
 
-- Fleet Commander from SRP link creation, as this field has been removed in AA-SRP v5.8.0
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-fleetpings/blob/master/CHANGELOG.md).
 

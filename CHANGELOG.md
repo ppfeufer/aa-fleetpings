@@ -43,6 +43,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [4.3.0] - 2026-12-07
+
+### Removed
+
+- Support for Python 3.11
+
 ## [4.2.0] - 2026-11-18
 
 ### Removed
@@ -1261,7 +1267,8 @@ settings in the admin backend, since we just nuked them from the old app.
 [4.1.1]: https://github.com/ppfeufer/aa-fleetpings/compare/v4.1.0...v4.1.1 "v4.1.1"
 [4.1.2]: https://github.com/ppfeufer/aa-fleetpings/compare/v4.1.1...v4.1.2 "v4.1.2"
 [4.2.0]: https://github.com/ppfeufer/aa-fleetpings/compare/v4.1.2...v4.2.0 "v4.2.0"
+[4.3.0]: https://github.com/ppfeufer/aa-fleetpings/compare/v4.2.0...v4.3.0 "v4.3.0"
 [@pvyparts]: https://github.com/pvyParts "Aaron"
-[in development]: https://github.com/ppfeufer/aa-fleetpings/compare/v4.2.0...HEAD "In Development"
+[in development]: https://github.com/ppfeufer/aa-fleetpings/compare/v4.3.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"

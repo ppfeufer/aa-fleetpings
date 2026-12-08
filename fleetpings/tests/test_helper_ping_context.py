@@ -2,6 +2,9 @@
 Tests for the ping context helper functions.
 """
 
+# Django
+from django.test import modify_settings
+
 # Alliance Auth
 from allianceauth.groupmanagement.models import Group
 
@@ -313,6 +316,63 @@ class TestHelperGetWebhookPingContext(BaseTestCase):
         )
         self.assertEqual(result["content"], "")
 
+    def test_pre_ping_without_fleet_type(self):
+        """
+        Test that a pre-ping without a fleet type omits the fleet type suffix.
+
+        :return:
+        :rtype:
+        """
+
+        ping_context = {
+            "ping_target": {"group_id": None, "group_name": None, "at_mention": ""},
+            "is_pre_ping": True,
+            "fleet_type": "",
+            "fleet_commander": None,
+            "fleet_name": None,
+            "formup_location": None,
+            "is_formup_now": False,
+            "formup_time": {"datetime_string": "", "timestamp": ""},
+            "fleet_duration": None,
+            "fleet_comms": None,
+            "doctrine": {"name": None, "link": None},
+            "srp": {"has_srp": False, "create_srp_link": False},
+            "additional_information": None,
+        }
+
+        result = _get_webhook_ping_context(ping_context)
+
+        self.assertEqual(result["header"], "**\\### PRE PING ###**\n** **")
+
+    def test_fleet_ping_without_fleet_type(self):
+        """
+        Test that a fleet ping without a fleet type omits the type prefix.
+
+        :return:
+        :rtype:
+        """
+
+        ping_context = {
+            "ping_target": {"group_id": None, "group_name": None, "at_mention": ""},
+            "is_pre_ping": False,
+            "fleet_type": "",
+            "fleet_commander": None,
+            "fleet_name": None,
+            "formup_location": None,
+            "is_formup_now": False,
+            "formup_time": {"datetime_string": "", "timestamp": ""},
+            "fleet_duration": None,
+            "fleet_comms": None,
+            "doctrine": {"name": None, "link": None},
+            "srp": {"has_srp": False, "create_srp_link": False},
+            "additional_information": None,
+        }
+
+        result = _get_webhook_ping_context(ping_context)
+
+        self.assertEqual(result["header"], "**Fleet is up**\n** **")
+
+    @modify_settings(INSTALLED_APPS={"append": "timezones"})
     def test_includes_timezones_link_when_installed(self):
         """
         Test that the function includes time zone conversion link when timezones are installed.
@@ -340,10 +400,70 @@ class TestHelperGetWebhookPingContext(BaseTestCase):
             "additional_information": None,
         }
 
-        with self.settings(TIMEZONES_INSTALLED=True):
-            result = _get_webhook_ping_context(ping_context)
+        result = _get_webhook_ping_context(ping_context)
 
-            self.assertIn("[Time Zone Conversion]", result["content"])
+        self.assertIn("[Time Zone Conversion]", result["content"])
+
+    @modify_settings(INSTALLED_APPS={"remove": "timezones"})
+    def test_excludes_timezones_link_when_not_installed(self):
+        """
+        Test that the function excludes the time zone conversion link when timezones are not installed.
+
+        :return:
+        :rtype:
+        """
+
+        ping_context = {
+            "ping_target": {"group_id": None, "group_name": None, "at_mention": ""},
+            "is_pre_ping": False,
+            "fleet_type": "PvP",
+            "fleet_commander": None,
+            "fleet_name": None,
+            "formup_location": None,
+            "is_formup_now": False,
+            "formup_time": {
+                "datetime_string": "2023-10-01 18:00",
+                "timestamp": "1696173600",
+            },
+            "fleet_duration": None,
+            "fleet_comms": None,
+            "doctrine": {"name": None, "link": None},
+            "srp": {"has_srp": False, "create_srp_link": False},
+            "additional_information": None,
+        }
+
+        result = _get_webhook_ping_context(ping_context)
+
+        self.assertNotIn("[Time Zone Conversion]", result["content"])
+
+    def test_doctrine_name_without_link(self):
+        """
+        Test that a doctrine name is included without a doctrine link.
+
+        :return:
+        :rtype:
+        """
+
+        ping_context = {
+            "ping_target": {"group_id": None, "group_name": None, "at_mention": ""},
+            "is_pre_ping": False,
+            "fleet_type": "PvP",
+            "fleet_commander": None,
+            "fleet_name": None,
+            "formup_location": None,
+            "is_formup_now": False,
+            "formup_time": {"datetime_string": "", "timestamp": ""},
+            "fleet_duration": None,
+            "fleet_comms": None,
+            "doctrine": {"name": "Shield Doctrine", "link": None},
+            "srp": {"has_srp": False, "create_srp_link": False},
+            "additional_information": None,
+        }
+
+        result = _get_webhook_ping_context(ping_context)
+
+        self.assertIn("**Ships / Doctrine:** Shield Doctrine", result["content"])
+        self.assertNotIn("Doctrine Link", result["content"])
 
     def test_includes_srp_code_and_link_when_provided(self):
         """

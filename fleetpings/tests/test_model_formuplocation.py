@@ -2,12 +2,14 @@
 Tests for model FormupLocation
 """
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings.models import FormupLocation
-from fleetpings.tests import BaseTestCase
 
 
-class TestModelFormupLocation(BaseTestCase):
+class TestFormupLocation(NoSocketsTestCase):
     """
     Testing the FormupLocation model
     """

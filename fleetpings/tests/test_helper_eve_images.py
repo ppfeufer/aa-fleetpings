@@ -2,13 +2,16 @@
 Tests for the eve_images helper
 """
 
+# Alliance Auth
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings.helper.eve_images import get_character_portrait_from_evecharacter
-from fleetpings.tests import BaseTestCase
-from fleetpings.tests.utils import create_fake_user, random_id
+from fleetpings.tests import random_id
 
 
-class TestHelperEveImages(BaseTestCase):
+class TestGetCharacterPortraitFromEvecharacter(NoSocketsTestCase):
     """
     Test eve_images helper
     """
@@ -24,8 +27,16 @@ class TestHelperEveImages(BaseTestCase):
 
         super().setUpClass()
 
-        cls.user_1001 = create_fake_user(
-            character_id=random_id(), character_name="Peter Parker"
+        cls.user_1001 = AuthUtils.create_user(username="Miles O'Brien")
+        AuthUtils.add_main_character_2(
+            user=cls.user_1001,
+            name="Miles O'Brien",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="United Federation of Planets",
+            corp_ticker="UFP",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
         )
 
     def test_should_return_character_portrait_url(self):

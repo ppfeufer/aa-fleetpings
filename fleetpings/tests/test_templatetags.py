@@ -6,11 +6,11 @@ Testing the template tags
 from django.conf import settings
 from django.template import Context, Template
 
-# AA Fleet Pings
-from fleetpings.tests import BaseTestCase
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
 
 
-class TestReverseUrl(BaseTestCase):
+class TestReverseUrl(NoSocketsTestCase):
     """
     Test fleetpings_reverse_url template tag
     """

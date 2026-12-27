@@ -12,7 +12,7 @@ from allianceauth.services.hooks import get_extension_logger
 from fleetpings.helper.urls import reverse_absolute
 from fleetpings.providers.applogger import AppLogger
 
-logger = AppLogger(my_logger=get_extension_logger(__name__))
+logger = AppLogger(my_logger=get_extension_logger(name=__name__))
 
 
 @register.simple_tag

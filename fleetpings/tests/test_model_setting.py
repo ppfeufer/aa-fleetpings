@@ -5,13 +5,15 @@ Tests for model Setting
 # Django
 from django.db.utils import IntegrityError
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings.models import Setting
-from fleetpings.tests import BaseTestCase
-from fleetpings.tests.utils import create_setting
+from fleetpings.tests import create_setting
 
 
-class TestSetting(BaseTestCase):
+class TestSetting(NoSocketsTestCase):
     """
     Testing the Setting model
     """

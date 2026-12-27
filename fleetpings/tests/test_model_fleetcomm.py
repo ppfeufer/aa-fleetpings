@@ -5,12 +5,14 @@ Tests for model FleetComm
 # Django
 from django.db.utils import IntegrityError
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings.models import FleetComm
-from fleetpings.tests import BaseTestCase
 
 
-class TestModelFleetComm(BaseTestCase):
+class TestFleetComm(NoSocketsTestCase):
     """
     Testing FleetComm model
     """

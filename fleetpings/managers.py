@@ -2,6 +2,9 @@
 Managers for the fleetpings app
 """
 
+# Standard Library
+from typing import override
+
 # Django
 from django.db import models
 
@@ -11,16 +14,18 @@ class SettingQuerySet(models.QuerySet):
     SettingQuerySet
     """
 
-    def delete(self):
+    @override
+    def delete(
+        self, *args, **kwargs  # pylint: disable=unused-argument
+    ) -> tuple[int, dict[str, int]]:
         """
-        Delete action
+        Prevent deletion of the singleton setting object.
 
-        Override:   We don't allow deletion here, so we make sure the object
-                    is saved again and not deleted
         :return:
+        :rtype:
         """
 
-        return super().update()
+        return 0, {}
 
 
 class SettingManager(models.Manager):
@@ -28,7 +33,7 @@ class SettingManager(models.Manager):
     SettingManager
     """
 
-    def get_setting(self, setting_key: str) -> str:
+    def get_setting(self, setting_key: str) -> bool | str:
         """
         Get a setting
 
@@ -40,7 +45,8 @@ class SettingManager(models.Manager):
 
         return getattr(self.first(), setting_key)
 
-    def get_queryset(self):
+    @override
+    def get_queryset(self) -> SettingQuerySet:
         """
         Get the queryset
 

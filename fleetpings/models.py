@@ -4,7 +4,7 @@ Models for the Fleet Pings app
 
 # Standard Library
 import re
-from typing import ClassVar
+from typing import Any, ClassVar, override
 
 # Third Party
 from requests.exceptions import HTTPError
@@ -30,7 +30,7 @@ if discord_service_installed():
     from allianceauth.services.modules.discord.models import DiscordUser
 
 
-def _get_discord_group_info(ping_target: Group) -> dict:
+def _get_discord_group_info(ping_target: Group) -> dict[str, str]:
     """
     Get the Discord group info for the given group
 
@@ -179,7 +179,8 @@ class FleetDoctrine(models.Model):
         verbose_name=_("Is enabled"),
     )
 
-    def clean(self):
+    @override
+    def clean(self) -> None:
         """
         Check if the doctrine link is valid
 
@@ -322,7 +323,8 @@ class DiscordPingTarget(models.Model):
         verbose_name=_("Is enabled"),
     )
 
-    def clean(self):
+    @override
+    def clean(self) -> None:
         """
         Check if the Discord group exists and get the Discord group name
 
@@ -334,13 +336,8 @@ class DiscordPingTarget(models.Model):
 
         super().clean()
 
-    def save(
-        self,
-        force_insert=False,  # pylint: disable=unused-argument
-        force_update=False,  # pylint: disable=unused-argument
-        using=None,  # pylint: disable=unused-argument
-        update_fields=None,  # pylint: disable=unused-argument
-    ):
+    @override
+    def save(self, *args: Any, **kwargs: Any) -> None:
         """
         Save action
 
@@ -361,7 +358,10 @@ class DiscordPingTarget(models.Model):
             discord_group_info = _get_discord_group_info(self.name)
             self.discord_id = discord_group_info["id"]
 
-        super().save()  # Call the "real" save() method.
+        super().save(
+            *args,
+            **kwargs,
+        )  # Call the "real" save() method.
 
     def __str__(self) -> str:
         """
@@ -500,26 +500,8 @@ class Webhook(models.Model):
         verbose_name=_("Is enabled"),
     )
 
-    def __str__(self) -> str:
-        """
-        String representation of the object
-
-        :return:
-        :rtype:
-        """
-
-        return str(self.name)
-
-    class Meta:  # pylint: disable=too-few-public-methods
-        """
-        Webhook :: Meta
-        """
-
-        verbose_name = _("Webhook")
-        verbose_name_plural = _("Webhooks")
-        default_permissions = ()
-
-    def clean(self):
+    @override
+    def clean(self) -> None:
         """
         Check if the webhook URL is valid
 
@@ -542,6 +524,26 @@ class Webhook(models.Model):
             )
 
         super().clean()
+
+    @override
+    def __str__(self) -> str:
+        """
+        String representation of the object.
+
+        :return:
+        :rtype:
+        """
+
+        return str(self.name)
+
+    class Meta:  # pylint: disable=too-few-public-methods
+        """
+        Webhook :: Meta
+        """
+
+        verbose_name = _("Webhook")
+        verbose_name_plural = _("Webhooks")
+        default_permissions = ()
 
 
 class Setting(SingletonModel):

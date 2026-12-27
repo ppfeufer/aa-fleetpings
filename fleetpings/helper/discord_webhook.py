@@ -15,6 +15,7 @@ from allianceauth.authentication.models import User
 from fleetpings import __app_name_useragent__, __github_url__, __version__
 from fleetpings.helper.eve_images import get_character_portrait_from_evecharacter
 from fleetpings.helper.ping_context import _get_webhook_ping_context
+from fleetpings.types import PingContext
 
 
 def get_user_agent() -> UserAgent:
@@ -30,7 +31,7 @@ def get_user_agent() -> UserAgent:
     )
 
 
-def ping_discord_webhook(ping_context: dict, user: User) -> None:
+def ping_discord_webhook(ping_context: PingContext, user: User) -> None:
     """
     Sends a ping to a Discord webhook
 

@@ -2,10 +2,11 @@
 The views
 """
 
-# pylint: disable=import-outside-toplevel
+__lazy_modules__ = ["allianceauth.authentication.models"]
 
 # Standard Library
 import json
+from typing import TYPE_CHECKING, cast
 
 # Django
 from django.conf import settings
@@ -45,12 +46,21 @@ from fleetpings.models import (
     Webhook,
 )
 from fleetpings.providers.applogger import AppLogger
+from fleetpings.types import PingContext, SRPResult
+
+if TYPE_CHECKING:
+    # Alliance Auth
+    from allianceauth.authentication.models import User
+
+    # AA Fleet Pings
+    from fleetpings.types import FleetPingFormData
+
 
 logger = AppLogger(my_logger=get_extension_logger(name=__name__))
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def index(request: WSGIRequest) -> HttpResponse:
     """
     Index view
@@ -89,7 +99,7 @@ def index(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def ajax_get_ping_targets(request: WSGIRequest) -> HttpResponse:
     """
     Get ping targets for the current user
@@ -125,7 +135,7 @@ def ajax_get_ping_targets(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def ajax_get_webhooks(request: WSGIRequest) -> HttpResponse:
     """
     Get webhooks for current user
@@ -156,7 +166,7 @@ def ajax_get_webhooks(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def ajax_get_fleet_types(request: WSGIRequest) -> HttpResponse:
     """
     Get fleet types for current user
@@ -192,7 +202,7 @@ def ajax_get_fleet_types(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def ajax_get_formup_locations(request: WSGIRequest) -> HttpResponse:
     """
     Get formup locations for current user
@@ -215,7 +225,7 @@ def ajax_get_formup_locations(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def ajax_get_fleet_comms(request: WSGIRequest) -> HttpResponse:
     """
     Get fleet comms for current user
@@ -238,7 +248,7 @@ def ajax_get_fleet_comms(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def ajax_get_fleet_doctrines(request: WSGIRequest) -> HttpResponse:
     """
     Get fleet doctrines for current user
@@ -254,7 +264,9 @@ def ajax_get_fleet_doctrines(request: WSGIRequest) -> HttpResponse:
     # Get doctrines
     if use_fittings_module_for_doctrines() is True:
         # Third Party
-        from fittings.views import _get_docs_qs
+        from fittings.views import (  # pylint: disable=import-outside-toplevel
+            _get_docs_qs,
+        )
 
         groups = request.user.groups.all()
         doctrines = _get_docs_qs(request, groups).order_by("name")
@@ -280,8 +292,8 @@ def ajax_get_fleet_doctrines(request: WSGIRequest) -> HttpResponse:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
-def _create_optimer(request: WSGIRequest, ping_context: dict):
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
+def _create_optimer(request: WSGIRequest, ping_context: PingContext) -> None:
     """
     Create an optimer entry
 
@@ -294,7 +306,9 @@ def _create_optimer(request: WSGIRequest, ping_context: dict):
     """
 
     # Alliance Auth
-    from allianceauth.optimer.models import OpTimer
+    from allianceauth.optimer.models import (  # pylint: disable=import-outside-toplevel
+        OpTimer,
+    )
 
     OpTimer(
         doctrine=ping_context["doctrine"]["name"],
@@ -311,8 +325,8 @@ def _create_optimer(request: WSGIRequest, ping_context: dict):
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
-def _create_aasrp_link(request: WSGIRequest, ping_context: dict) -> dict:
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
+def _create_aasrp_link(request: WSGIRequest, ping_context: PingContext) -> SRPResult:
     """
     Create an SRP link in aasrp
 
@@ -325,10 +339,12 @@ def _create_aasrp_link(request: WSGIRequest, ping_context: dict) -> dict:
     """
 
     # Third Party
-    from aasrp.models import SrpLink
+    from aasrp.models import SrpLink  # pylint: disable=import-outside-toplevel
 
     # Django
-    from django.utils.crypto import get_random_string
+    from django.utils.crypto import (  # pylint: disable=import-outside-toplevel
+        get_random_string,
+    )
 
     srp_code = get_random_string(length=16)
 
@@ -350,8 +366,10 @@ def _create_aasrp_link(request: WSGIRequest, ping_context: dict) -> dict:
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
-def _create_allianceauth_srp_link(request: WSGIRequest, ping_context: dict) -> dict:
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
+def _create_allianceauth_srp_link(
+    request: WSGIRequest, ping_context: PingContext
+) -> SRPResult:
     """
     Create an SRP link in allianceauth.srp
 
@@ -364,8 +382,12 @@ def _create_allianceauth_srp_link(request: WSGIRequest, ping_context: dict) -> d
     """
 
     # Alliance Auth
-    from allianceauth.srp.models import SrpFleetMain
-    from allianceauth.srp.views import random_string
+    from allianceauth.srp.models import (  # pylint: disable=import-outside-toplevel
+        SrpFleetMain,
+    )
+    from allianceauth.srp.views import (  # pylint: disable=import-outside-toplevel
+        random_string,
+    )
 
     srp_code = random_string(8)
 
@@ -387,8 +409,8 @@ def _create_allianceauth_srp_link(request: WSGIRequest, ping_context: dict) -> d
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
-def _create_srp_link(request: WSGIRequest, ping_context: dict) -> dict:
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
+def _create_srp_link(request: WSGIRequest, ping_context: PingContext) -> SRPResult:
     """
     Create an SRP link
     Conditions:
@@ -421,12 +443,14 @@ def _create_srp_link(request: WSGIRequest, ping_context: dict) -> dict:
 
     return {
         "success": False,
-        "message": _("Not all mandatory information available to create an SRP link."),
+        "message": str(
+            _("Not all mandatory information available to create an SRP link.")
+        ),
     }
 
 
 @login_required
-@permission_required(perm="fleetpings.basic_access")
+@permission_required(perm="fleetpings.basic_access", raise_exception=True)
 def ajax_create_fleet_ping(request: WSGIRequest) -> HttpResponse:
     """
     Create a fleet ping
@@ -448,7 +472,9 @@ def ajax_create_fleet_ping(request: WSGIRequest) -> HttpResponse:
             logger.info(msg="Fleet ping information received")
 
             # Get ping context
-            ping_context = get_ping_context_from_form_data(form_data=form.cleaned_data)
+            ping_context = get_ping_context_from_form_data(
+                form_data=cast("FleetPingFormData", form.cleaned_data)
+            )
 
             logger.debug(msg=f"Ping context: {ping_context}")
 
@@ -472,7 +498,9 @@ def ajax_create_fleet_ping(request: WSGIRequest) -> HttpResponse:
 
             # If we have a Discord webhook, ping it
             if ping_context["ping_channel"]["webhook"]:
-                ping_discord_webhook(ping_context=ping_context, user=request.user)
+                ping_discord_webhook(
+                    ping_context=ping_context, user=cast("User", request.user)
+                )
 
             logger.info(msg=f"Fleet ping created by user {request.user}")
 

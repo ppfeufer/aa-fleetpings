@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Fleet Pings\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-fleetpings/\n"
-"POT-Creation-Date: 2026-11-18 14:31+0100\n"
+"POT-Creation-Date: 2026-12-27 18:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,7 +36,7 @@ msgid "Doctrine link"
 msgstr ""
 
 #: fleetpings/admin.py:123 fleetpings/admin.py:194 fleetpings/admin.py:278
-#: fleetpings/admin.py:323 fleetpings/models.py:163 fleetpings/models.py:306
+#: fleetpings/admin.py:323 fleetpings/models.py:163 fleetpings/models.py:307
 #: fleetpings/models.py:413 fleetpings/models.py:484
 msgid "Group restrictions"
 msgstr ""
@@ -106,7 +106,7 @@ msgstr ""
 msgid "What is the fleet name in the fleet finder in Eve?"
 msgstr ""
 
-#: fleetpings/form.py:113 fleetpings/models.py:267
+#: fleetpings/form.py:113 fleetpings/models.py:268
 msgid "Formup location"
 msgstr ""
 
@@ -202,7 +202,7 @@ msgstr ""
 msgid "Short name to identify this comms"
 msgstr ""
 
-#: fleetpings/models.py:90 fleetpings/models.py:146 fleetpings/models.py:234
+#: fleetpings/models.py:90 fleetpings/models.py:146 fleetpings/models.py:235
 #: fleetpings/models.py:396
 msgid "Name"
 msgstr ""
@@ -215,13 +215,13 @@ msgstr ""
 msgid "Channel"
 msgstr ""
 
-#: fleetpings/models.py:103 fleetpings/models.py:170 fleetpings/models.py:241
-#: fleetpings/models.py:313 fleetpings/models.py:420
+#: fleetpings/models.py:103 fleetpings/models.py:170 fleetpings/models.py:242
+#: fleetpings/models.py:314 fleetpings/models.py:420
 msgid "You can add notes about this configuration here if you want"
 msgstr ""
 
-#: fleetpings/models.py:104 fleetpings/models.py:171 fleetpings/models.py:242
-#: fleetpings/models.py:314 fleetpings/models.py:421 fleetpings/models.py:492
+#: fleetpings/models.py:104 fleetpings/models.py:171 fleetpings/models.py:243
+#: fleetpings/models.py:315 fleetpings/models.py:421 fleetpings/models.py:492
 msgid "Notes"
 msgstr ""
 
@@ -229,8 +229,8 @@ msgstr ""
 msgid "Whether this comms is enabled or not"
 msgstr ""
 
-#: fleetpings/models.py:111 fleetpings/models.py:179 fleetpings/models.py:250
-#: fleetpings/models.py:322 fleetpings/models.py:429 fleetpings/models.py:500
+#: fleetpings/models.py:111 fleetpings/models.py:179 fleetpings/models.py:251
+#: fleetpings/models.py:323 fleetpings/models.py:429 fleetpings/models.py:500
 msgid "Is enabled"
 msgstr ""
 
@@ -250,47 +250,47 @@ msgstr ""
 msgid "Whether this doctrine is enabled or not"
 msgstr ""
 
-#: fleetpings/models.py:199
+#: fleetpings/models.py:200
 msgid "Your doctrine URL is not valid."
 msgstr ""
 
-#: fleetpings/models.py:219
+#: fleetpings/models.py:220
 msgid "Fleet doctrine"
 msgstr ""
 
-#: fleetpings/models.py:220
+#: fleetpings/models.py:221
 msgid "Fleet doctrines"
 msgstr ""
 
-#: fleetpings/models.py:233
+#: fleetpings/models.py:234
 msgid "Short name to identify this formup location"
 msgstr ""
 
-#: fleetpings/models.py:249 fleetpings/models.py:321
+#: fleetpings/models.py:250 fleetpings/models.py:322
 msgid "Whether this formup location is enabled or not"
 msgstr ""
 
-#: fleetpings/models.py:268
+#: fleetpings/models.py:269
 msgid "Formup locations"
 msgstr ""
 
-#: fleetpings/models.py:284
+#: fleetpings/models.py:285
 msgid "Name of the Discord role to ping. (Note: This must be an Auth group that is synced to Discord.)"
 msgstr ""
 
-#: fleetpings/models.py:288
+#: fleetpings/models.py:289
 msgid "Group name"
 msgstr ""
 
-#: fleetpings/models.py:296
+#: fleetpings/models.py:297
 msgid "ID of the Discord role to ping"
 msgstr ""
 
-#: fleetpings/models.py:297
+#: fleetpings/models.py:298
 msgid "Discord ID"
 msgstr ""
 
-#: fleetpings/models.py:305 fleetpings/models.py:483
+#: fleetpings/models.py:306 fleetpings/models.py:483
 msgid "Restrict ping rights to the following groups…"
 msgstr ""
 
@@ -338,67 +338,67 @@ msgstr ""
 msgid "Whether this webhook is active or not"
 msgstr ""
 
-#: fleetpings/models.py:518
-msgid "Webhook"
-msgstr ""
-
-#: fleetpings/models.py:519
-msgid "Webhooks"
-msgstr ""
-
-#: fleetpings/models.py:538
+#: fleetpings/models.py:520
 msgid "Invalid webhook URL. The webhook URL you entered does not match any known format for a Discord webhook. Please check the webhook URL."
 msgstr ""
 
-#: fleetpings/models.py:558
+#: fleetpings/models.py:544
+msgid "Webhook"
+msgstr ""
+
+#: fleetpings/models.py:545
+msgid "Webhooks"
+msgstr ""
+
+#: fleetpings/models.py:560
 msgid "Use default fleet types"
 msgstr ""
 
-#: fleetpings/models.py:561
+#: fleetpings/models.py:563
 msgid "Use default ping targets"
 msgstr ""
 
-#: fleetpings/models.py:564
+#: fleetpings/models.py:566
 msgid "Use Doctrines from Fittings module"
 msgstr ""
 
-#: fleetpings/models.py:566
+#: fleetpings/models.py:568
 msgid "Verify webhooks"
 msgstr ""
 
-#: fleetpings/models.py:567
+#: fleetpings/models.py:569
 msgid "Default embed color"
 msgstr ""
 
-#: fleetpings/models.py:573
+#: fleetpings/models.py:575
 msgid "Whether to use default fleet types. If checked, the default fleet types (Roaming, Home Defense, StratOP, and CTA) will be added to the Fleet Type dropdown."
 msgstr ""
 
-#: fleetpings/models.py:584
+#: fleetpings/models.py:586
 msgid "Whether to use default ping targets. If checked, the default ping targets (@everyone and @here) will be added to the Ping Target dropdown."
 msgstr ""
 
-#: fleetpings/models.py:594
+#: fleetpings/models.py:596
 msgid "Whether to use the doctrines from the Fittings modules in the doctrine dropdown. Note: The fittings module needs to be installed for this."
 msgstr ""
 
-#: fleetpings/models.py:604
+#: fleetpings/models.py:606
 msgid "Whether to verify webhooks URLs or not. Note: When unchecked, webhook URLs will not be verified, so the app can be used with non-Discord webhooks as well. When disabling webhook verification and using non-Discord webhooks, it is up to you to make sure your webhook understands a payload that is formatted for Discord webhooks."
 msgstr ""
 
-#: fleetpings/models.py:617
+#: fleetpings/models.py:619
 msgid "Default highlight color for the webhook embed."
 msgstr ""
 
-#: fleetpings/models.py:629
+#: fleetpings/models.py:631
 msgid "Setting"
 msgstr ""
 
-#: fleetpings/models.py:630
+#: fleetpings/models.py:632
 msgid "Settings"
 msgstr ""
 
-#: fleetpings/models.py:640
+#: fleetpings/models.py:642
 msgid "Fleet Pings Settings"
 msgstr ""
 
@@ -505,22 +505,22 @@ msgstr ""
 msgid "Copy ping text"
 msgstr ""
 
-#: fleetpings/views.py:424
+#: fleetpings/views.py:447
 msgid "Not all mandatory information available to create an SRP link."
 msgstr ""
 
-#: fleetpings/views.py:462
+#: fleetpings/views.py:488
 msgid "Fleet operations timer has been created…"
 msgstr ""
 
-#: fleetpings/views.py:471
+#: fleetpings/views.py:497
 msgid "SRP link has been created…"
 msgstr ""
 
-#: fleetpings/views.py:488
+#: fleetpings/views.py:516
 msgid "Form invalid. Please check your input."
 msgstr ""
 
-#: fleetpings/views.py:490
+#: fleetpings/views.py:518
 msgid "No form data submitted."
 msgstr ""

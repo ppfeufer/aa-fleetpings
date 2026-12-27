@@ -8,12 +8,14 @@ from unittest import mock
 # Django
 from django.core.exceptions import ValidationError
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings.models import Webhook
-from fleetpings.tests import BaseTestCase
 
 
-class TestModelWebhook(BaseTestCase):
+class TestWebhook(NoSocketsTestCase):
     """
     Testing the Webhook model
     """

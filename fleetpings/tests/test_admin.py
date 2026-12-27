@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 # Alliance Auth
 from allianceauth.groupmanagement.models import Group
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Fleet Pings
 from fleetpings.admin import (
@@ -28,10 +29,9 @@ from fleetpings.models import (
     Setting,
     Webhook,
 )
-from fleetpings.tests import BaseTestCase
 
 
-class TestHelperCustomFilter(BaseTestCase):
+class TestCustomFilter(NoSocketsTestCase):
     """
     Test the _custom_filter helper function.
     """
@@ -96,7 +96,7 @@ class TestHelperCustomFilter(BaseTestCase):
             self.assertEqual(result.title, 12345)
 
 
-class TestClassFleetCommAdmin(BaseTestCase):
+class TestFleetCommAdmin(NoSocketsTestCase):
     """
     Test the FleetCommAdmin class.
     """
@@ -130,7 +130,7 @@ class TestClassFleetCommAdmin(BaseTestCase):
         self.assertEqual(result, "")
 
 
-class TestClassFleetDoctrineAdmin(BaseTestCase):
+class TestFleetDoctrineAdmin(NoSocketsTestCase):
     """
     Test the FleetDoctrineAdmin class.
     """
@@ -196,7 +196,7 @@ class TestClassFleetDoctrineAdmin(BaseTestCase):
         self.assertIsNone(result)
 
 
-class TestClassFormupLocationAdmin(BaseTestCase):
+class TestFormupLocationAdmin(NoSocketsTestCase):
     """
     Test the FormupLocationAdmin class.
     """
@@ -257,7 +257,7 @@ class TestClassFormupLocationAdmin(BaseTestCase):
         self.assertEqual(enabled_locations[0].name, "Enabled Location")
 
 
-class TestClassDiscordPingTargetsAdmin(BaseTestCase):
+class TestDiscordPingTargetAdmin(NoSocketsTestCase):
     """
     Test the DiscordPingTargetsAdmin class.
     """
@@ -355,7 +355,7 @@ class TestClassDiscordPingTargetsAdmin(BaseTestCase):
         self.assertIsNone(result)
 
 
-class TestClassFleetTypeAdmin(BaseTestCase):
+class TestFleetTypeAdmin(NoSocketsTestCase):
     """
     Test the FleetTypeAdmin class.
     """
@@ -428,7 +428,7 @@ class TestClassFleetTypeAdmin(BaseTestCase):
         self.assertEqual("", result)
 
 
-class TestClassWebhookAdmin(BaseTestCase):
+class TestWebhookAdmin(NoSocketsTestCase):
     """
     Test the WebhookAdmin class.
     """
@@ -514,7 +514,7 @@ class TestClassWebhookAdmin(BaseTestCase):
         self.assertEqual(WebhookAdmin._url(webhook), "")
 
 
-class TestClassSettingAdmin(BaseTestCase):
+class TestSettingAdmin(NoSocketsTestCase):
     """
     Test the SettingAdmin class.
     """

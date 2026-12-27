@@ -5,15 +5,31 @@ Tests for model FleetDoctrine
 # Django
 from django.core.exceptions import ValidationError
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings.models import FleetDoctrine
-from fleetpings.tests import BaseTestCase
 
 
-class TestModelFleetDoctrine(BaseTestCase):
+class TestFleetDoctrine(NoSocketsTestCase):
     """
     Testing the FleetDoctrine model
     """
+
+    def test_empty_doctrine_link_should_not_validate(self):
+        """
+        Test that an empty doctrine link skips URL validation.
+
+        :return:
+        :rtype:
+        """
+
+        doctrine = FleetDoctrine(name="Starfleet Doctrine", link="")
+
+        doctrine.clean()
+
+        self.assertEqual(first=doctrine.link, second="")
 
     def test_should_return_fleetdoctrine_model_string_name(self):
         """

@@ -13,9 +13,10 @@ from fleetpings.app_settings import (
 )
 from fleetpings.helper.urls import reverse_absolute
 from fleetpings.models import DiscordPingTarget, Setting, Webhook
+from fleetpings.types import FleetPingFormData, PingContext, WebhookPingContext
 
 
-def get_ping_context_from_form_data(form_data: dict) -> dict:
+def get_ping_context_from_form_data(form_data: FleetPingFormData) -> PingContext:
     """
     Get the ping context from the provided form data.
 
@@ -75,7 +76,7 @@ def get_ping_context_from_form_data(form_data: dict) -> dict:
     ping_context = {
         "ping_target": {
             "group_id": int(ping_target_group_id) if ping_target_group_id else None,
-            "group_name": str(ping_target_group_name),
+            "group_name": str(ping_target_group_name) if ping_target_group_name else "",
             "at_mention": str(ping_target_at_mention) if ping_target_at_mention else "",
         },
         "ping_channel": {
@@ -112,7 +113,7 @@ def get_ping_context_from_form_data(form_data: dict) -> dict:
     return ping_context
 
 
-def _get_ping_target_at_mention(ping_context: dict) -> str:
+def _get_ping_target_at_mention(ping_context: PingContext) -> str:
     """
     Get the ping target @-mention from the provided ping context.
 
@@ -125,7 +126,7 @@ def _get_ping_target_at_mention(ping_context: dict) -> str:
     return str(ping_context["ping_target"]["at_mention"])
 
 
-def _get_webhook_header(ping_context: dict) -> str:
+def _get_webhook_header(ping_context: PingContext) -> str:
     """
     Get the webhook ping header from the provided ping context.
 
@@ -159,7 +160,7 @@ def _get_webhook_header(ping_context: dict) -> str:
     return webhook_ping_text_header
 
 
-def _get_webhook_formup_content(ping_context: dict) -> str:
+def _get_webhook_formup_content(ping_context: PingContext) -> str:
     """
     Get the form-up portion of the webhook ping content from the provided ping context.
 
@@ -195,7 +196,7 @@ def _get_webhook_formup_content(ping_context: dict) -> str:
     return content
 
 
-def _get_webhook_doctrine_content(ping_context: dict) -> str:
+def _get_webhook_doctrine_content(ping_context: PingContext) -> str:
     """
     Get the doctrine portion of the webhook ping content from the provided ping context.
 
@@ -212,7 +213,7 @@ def _get_webhook_doctrine_content(ping_context: dict) -> str:
     return content
 
 
-def _get_webhook_srp_content(ping_context: dict) -> str:
+def _get_webhook_srp_content(ping_context: PingContext) -> str:
     """
     Get the SRP portion of the webhook ping content from the provided ping context.
 
@@ -232,7 +233,7 @@ def _get_webhook_srp_content(ping_context: dict) -> str:
     return content
 
 
-def _get_webhook_content(ping_context: dict) -> str:
+def _get_webhook_content(ping_context: PingContext) -> str:
     """
     Get the webhook ping content from the provided ping context.
 
@@ -273,7 +274,7 @@ def _get_webhook_content(ping_context: dict) -> str:
     return webhook_ping_text_content
 
 
-def _get_webhook_ping_context(ping_context: dict) -> dict:
+def _get_webhook_ping_context(ping_context: PingContext) -> WebhookPingContext:
     """
     Get the webhook ping context based on the provided ping context.
 

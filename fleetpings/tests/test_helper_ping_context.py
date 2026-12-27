@@ -7,6 +7,7 @@ from django.test import modify_settings
 
 # Alliance Auth
 from allianceauth.groupmanagement.models import Group
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Fleet Pings
 from fleetpings.helper.ping_context import (
@@ -14,10 +15,9 @@ from fleetpings.helper.ping_context import (
     get_ping_context_from_form_data,
 )
 from fleetpings.models import DiscordPingTarget, Webhook
-from fleetpings.tests import BaseTestCase
 
 
-class TestGetPingContextFromFormData(BaseTestCase):
+class TestGetPingContextFromFormData(NoSocketsTestCase):
     """
     Test the get_ping_context_from_form_data function.
     """
@@ -234,12 +234,12 @@ class TestGetPingContextFromFormData(BaseTestCase):
 
         result = get_ping_context_from_form_data(form_data)
 
-        self.assertIsNone(result["ping_target"]["group_id"])
-        self.assertIn(result["ping_target"]["group_name"], (None, "None"))
-        self.assertEqual(result["ping_target"]["at_mention"], "")
+        self.assertIsNone(obj=result["ping_target"]["group_id"])
+        self.assertEqual(first=result["ping_target"]["group_name"], second="")
+        self.assertEqual(first=result["ping_target"]["at_mention"], second="")
 
 
-class TestHelperGetWebhookPingContext(BaseTestCase):
+class TestGetWebhookPingContext(NoSocketsTestCase):
     """
     Test the _get_webhook_ping_context function.
     """

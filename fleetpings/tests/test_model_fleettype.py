@@ -2,12 +2,14 @@
 Tests for model FleetType
 """
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings.models import FleetType
-from fleetpings.tests import BaseTestCase
 
 
-class TestModelFleetType(BaseTestCase):
+class TestFleetType(NoSocketsTestCase):
     """
     Testing the FleetType model
     """

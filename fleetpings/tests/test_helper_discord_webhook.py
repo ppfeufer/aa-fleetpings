@@ -1,13 +1,15 @@
 # Standard Library
 from unittest.mock import Mock, patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Fleet Pings
 from fleetpings import __app_name_useragent__, __github_url__, __version__
 from fleetpings.helper.discord_webhook import get_user_agent, ping_discord_webhook
-from fleetpings.tests import BaseTestCase
 
 
-class TestGetUserAgent(BaseTestCase):
+class TestGetUserAgent(NoSocketsTestCase):
     """
     Test the get_user_agent function
     """
@@ -27,7 +29,7 @@ class TestGetUserAgent(BaseTestCase):
         self.assertEqual(user_agent.version, __version__)
 
 
-class TestPingDiscordWebhook(BaseTestCase):
+class TestPingDiscordWebhook(NoSocketsTestCase):
     def test_sends_ping_with_valid_context_and_user(self):
         """
         Test that ping_discord_webhook sends a ping successfully when provided with valid context and user.

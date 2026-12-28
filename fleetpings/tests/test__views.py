@@ -28,11 +28,10 @@ from fleetpings.views import (
 )
 
 
-class TestFleetPingViewTestCase(NoSocketsTestCase):
+class FleetPingViewTestMixin:
     """Shared fixtures for Fleet Pings view tests."""
 
-    @classmethod
-    def setUpClass(cls) -> None:
+    def setUp(self) -> None:
         """
         Setup
 
@@ -40,14 +39,17 @@ class TestFleetPingViewTestCase(NoSocketsTestCase):
         :rtype:
         """
 
-        super().setUpClass()
+        super().setUp()
 
-        cls.group = Group.objects.create(name="Starfleet Officers")
+        self.group = Group.objects.create(name="Starfleet Officers")
 
         # User cannot access fleetpings
-        cls.user_1001 = AuthUtils.create_user(username="Miles O'Brien")
+        self.user_1001 = AuthUtils.create_user(
+            username="Miles O'Brien",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_1001,
+            user=self.user_1001,
             name="Miles O'Brien",
             character_id=random_id(),
             corp_id=2001,
@@ -55,30 +57,38 @@ class TestFleetPingViewTestCase(NoSocketsTestCase):
             corp_ticker="UFP",
             alliance_id=3001,
             alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
 
         # User can access fleetpings
-        cls.user_1002 = AuthUtils.create_user(username="Jean Luc Picard")
+        self.user_1002 = AuthUtils.create_user(
+            username="Jean-Luc Picard",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_1002,
-            name="Jean Luc Picard",
+            user=self.user_1002,
+            name="Jean-Luc Picard",
             character_id=random_id(),
             corp_id=2001,
             corp_name="United Federation of Planets",
             corp_ticker="UFP",
             alliance_id=3001,
             alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
         permission = AuthUtils.get_permission_by_name(perm="fleetpings.basic_access")
-        cls.user_1002 = AuthUtils.add_permissions_to_user(
+        self.user_1002 = AuthUtils.add_permissions_to_user(
             perms=[permission],
-            user=cls.user_1002,
+            user=self.user_1002,
         )
 
         # User can add srp (aasrp)
-        cls.user_1003 = AuthUtils.create_user(username="William Riker")
+        self.user_1003 = AuthUtils.create_user(
+            username="William Riker",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_1003,
+            user=self.user_1003,
             name="William Riker",
             character_id=random_id(),
             corp_id=2001,
@@ -86,19 +96,20 @@ class TestFleetPingViewTestCase(NoSocketsTestCase):
             corp_ticker="UFP",
             alliance_id=3001,
             alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
         permissions = [
             AuthUtils.get_permission_by_name(perm="fleetpings.basic_access"),
             AuthUtils.get_permission_by_name(perm="aasrp.create_srp"),
             AuthUtils.get_permission_by_name(perm="srp.add_srpfleetmain"),
         ]
-        cls.user_1003 = AuthUtils.add_permissions_to_user(
+        self.user_1003 = AuthUtils.add_permissions_to_user(
             perms=permissions,
-            user=cls.user_1003,
+            user=self.user_1003,
         )
 
 
-class TestAjaxGetPingTargets(TestFleetPingViewTestCase):
+class TestAjaxGetPingTargets(FleetPingViewTestMixin, NoSocketsTestCase):
     """Tests for the corresponding Fleet Pings AJAX view."""
 
     def test_ajax_get_ping_targets_no_access(self):
@@ -137,7 +148,7 @@ class TestAjaxGetPingTargets(TestFleetPingViewTestCase):
         self.assertEqual(first=res.status_code, second=HTTPStatus.OK)
 
 
-class TestAjaxGetWebhooks(TestFleetPingViewTestCase):
+class TestAjaxGetWebhooks(FleetPingViewTestMixin, NoSocketsTestCase):
     """Tests for the corresponding Fleet Pings AJAX view."""
 
     def test_ajax_get_webhooks_no_access(self):
@@ -176,7 +187,7 @@ class TestAjaxGetWebhooks(TestFleetPingViewTestCase):
         self.assertEqual(first=res.status_code, second=HTTPStatus.OK)
 
 
-class TestAjaxGetFleetTypes(TestFleetPingViewTestCase):
+class TestAjaxGetFleetTypes(FleetPingViewTestMixin, NoSocketsTestCase):
     """Tests for the corresponding Fleet Pings AJAX view."""
 
     def test_ajax_get_fleet_types_no_access(self):
@@ -215,7 +226,7 @@ class TestAjaxGetFleetTypes(TestFleetPingViewTestCase):
         self.assertEqual(first=res.status_code, second=HTTPStatus.OK)
 
 
-class TestAjaxGetFormupLocations(TestFleetPingViewTestCase):
+class TestAjaxGetFormupLocations(FleetPingViewTestMixin, NoSocketsTestCase):
     """Tests for the corresponding Fleet Pings AJAX view."""
 
     def test_ajax_get_formup_locations_no_access(self):
@@ -258,7 +269,7 @@ class TestAjaxGetFormupLocations(TestFleetPingViewTestCase):
         self.assertEqual(first=res.status_code, second=HTTPStatus.OK)
 
 
-class TestAjaxGetFleetComms(TestFleetPingViewTestCase):
+class TestAjaxGetFleetComms(FleetPingViewTestMixin, NoSocketsTestCase):
     """Tests for the corresponding Fleet Pings AJAX view."""
 
     def test_ajax_get_fleet_comms_no_access(self):
@@ -297,7 +308,7 @@ class TestAjaxGetFleetComms(TestFleetPingViewTestCase):
         self.assertEqual(first=res.status_code, second=HTTPStatus.OK)
 
 
-class TestAjaxGetFleetDoctrines(TestFleetPingViewTestCase):
+class TestAjaxGetFleetDoctrines(FleetPingViewTestMixin, NoSocketsTestCase):
     """Tests for the corresponding Fleet Pings AJAX view."""
 
     def test_ajax_get_fleet_doctrines_no_access(self):
@@ -400,10 +411,10 @@ class TestAjaxCreateFleetPing(NoSocketsTestCase):
             alliance_name="United Federation of Planets",
         )
 
-        self.user_1002 = AuthUtils.create_user(username="Jean Luc Picard")
+        self.user_1002 = AuthUtils.create_user(username="Jean-Luc Picard")
         AuthUtils.add_main_character_2(
             user=self.user_1002,
-            name="Jean Luc Picard",
+            name="Jean-Luc Picard",
             character_id=random_id(),
             corp_id=2001,
             corp_name="United Federation of Planets",
@@ -492,7 +503,7 @@ class TestAjaxCreateFleetPing(NoSocketsTestCase):
             "pre_ping": 0,
             "ping_channel": "",
             "fleet_type": "CTA",
-            "fleet_commander": "Jean Luc Picard",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Starfleet",
             "formup_location": "Utopia Planitia",
             "formup_time": "",
@@ -521,7 +532,7 @@ class TestAjaxCreateFleetPing(NoSocketsTestCase):
             template_name="fleetpings/partials/ping/copy-paste-text.html",
         )
         self.assertContains(response=response, text="@here")
-        self.assertContains(response=response, text="**FC:** Jean Luc Picard")
+        self.assertContains(response=response, text="**FC:** Jean-Luc Picard")
         self.assertContains(response=response, text="**Fleet Name:** Starfleet")
         self.assertContains(
             response=response, text="**Formup Location:** Utopia Planitia"
@@ -554,7 +565,7 @@ class TestAjaxCreateFleetPing(NoSocketsTestCase):
             "pre_ping": 0,
             "ping_channel": "",
             "fleet_type": "CTA",
-            "fleet_commander": "Jean Luc Picard",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Starfleet",
             "formup_location": "Utopia Planitia",
             "formup_time": "",
@@ -602,7 +613,7 @@ class TestAjaxCreateFleetPing(NoSocketsTestCase):
             "pre_ping": 0,
             "ping_channel": "",
             "fleet_type": "CTA",
-            "fleet_commander": "Jean Luc Picard",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Starfleet",
             "formup_location": "Utopia Planitia",
             "formup_time": "",
@@ -772,7 +783,7 @@ class TestAjaxCreateFleetPing(NoSocketsTestCase):
             data=json.dumps({"fleet_name": "Starfleet"}),
             content_type="application/json",
         )
-        request.user = MagicMock(name="Jean Luc Picard")
+        request.user = MagicMock(name="Jean-Luc Picard")
         ping_context = {
             "create_optimer": False,
             "srp": {"create_srp_link": False},
@@ -815,6 +826,8 @@ class TestViewsLazyImports(NoSocketsTestCase):
     def test_authentication_user_model_is_not_imported_at_runtime(self):
         """
         Test that the User model stays out of the views module at runtime.
+
+        :return:
         """
 
         if hasattr(fleetpings_views, "User"):
@@ -828,6 +841,8 @@ class TestViewsLazyImports(NoSocketsTestCase):
     def test_authentication_user_model_is_imported_when_type_checking_is_enabled(self):
         """
         Test that the User model is imported when the type-checking branch is enabled.
+
+        :return:
         """
 
         try:
@@ -855,13 +870,13 @@ class TestCreateOptimer(NoSocketsTestCase):
         """
 
         request = MagicMock()
-        request.user.profile.main_character = "Jean Luc Picard"
+        request.user.profile.main_character = "Jean-Luc Picard"
         ping_context = {
             "doctrine": {"name": "Federation Ships"},
             "formup_location": "Utopia Planitia",
             "formup_time": {"datetime_string": "2026-12-27 19:00"},
             "fleet_name": "Starfleet",
-            "fleet_commander": "Jean Luc Picard",
+            "fleet_commander": "Jean-Luc Picard",
         }
 
         with (
@@ -879,9 +894,9 @@ class TestCreateOptimer(NoSocketsTestCase):
             start="2026-12-27 19:00",
             duration="N/A",
             operation_name="Starfleet",
-            fc="Jean Luc Picard",
+            fc="Jean-Luc Picard",
             post_time="2026-12-27 18:00",
-            eve_character="Jean Luc Picard",
+            eve_character="Jean-Luc Picard",
         )
         op_timer.return_value.save.assert_called_once_with()
         self.assertIsNone(obj=result)
@@ -894,13 +909,13 @@ class TestCreateOptimer(NoSocketsTestCase):
         """
 
         request = MagicMock()
-        request.user.profile.main_character = "Jean Luc Picard"
+        request.user.profile.main_character = "Jean-Luc Picard"
         ping_context = {
             "doctrine": {"name": "Federation Ships"},
             "formup_location": "Utopia Planitia",
             "formup_time": {"datetime_string": "2026-12-27 19:00"},
             "fleet_name": "Starfleet",
-            "fleet_commander": "Jean Luc Picard",
+            "fleet_commander": "Jean-Luc Picard",
         }
 
         with (

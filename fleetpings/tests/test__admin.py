@@ -271,7 +271,7 @@ class TestDiscordPingTargetAdmin(NoSocketsTestCase):
         """
 
         name_group = Group.objects.create(name="Ping Target")
-        restricted_group = Group.objects.create(name="Test Group")
+        restricted_group = Group.objects.create(name="Starfleet")
 
         with patch(
             "fleetpings.models._get_discord_group_info", return_value={"id": "12345"}
@@ -423,6 +423,13 @@ class TestFleetTypeAdmin(NoSocketsTestCase):
         self.assertIsNone(result)
 
     def test_handles_empty_embed_color_gracefully(self):
+        """
+        Test that the _embed_color method handles an empty embed color gracefully.
+
+        :return: None
+        :rtype: None
+        """
+
         fleet_type = FleetType.objects.create(name="Logistics", embed_color="")
         result = FleetTypeAdmin._embed_color(fleet_type)
         self.assertEqual("", result)

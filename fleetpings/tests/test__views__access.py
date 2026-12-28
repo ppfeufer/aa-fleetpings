@@ -19,8 +19,11 @@ from fleetpings.tests import random_id
 
 
 class TestIndex(NoSocketsTestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
+    """
+    Tests for access control to the fleetpings views.
+    """
+
+    def setUp(self) -> None:
         """
         Setup
 
@@ -28,14 +31,17 @@ class TestIndex(NoSocketsTestCase):
         :rtype:
         """
 
-        super().setUpClass()
+        super().setUp()
 
-        cls.group = Group.objects.create(name="Starfleet Officers")
+        self.group = Group.objects.create(name="Starfleet Officers")
 
         # User cannot access fleetpings
-        cls.user_1001 = AuthUtils.create_user(username="Miles O'Brien")
+        self.user_1001 = AuthUtils.create_user(
+            username="Miles O'Brien",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_1001,
+            user=self.user_1001,
             name="Miles O'Brien",
             character_id=random_id(),
             corp_id=2001,
@@ -43,30 +49,38 @@ class TestIndex(NoSocketsTestCase):
             corp_ticker="UFP",
             alliance_id=3001,
             alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
 
         # User can access fleetpings
-        cls.user_1002 = AuthUtils.create_user(username="Jean Luc Picard")
+        self.user_1002 = AuthUtils.create_user(
+            username="Jean-Luc Picard",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_1002,
-            name="Jean Luc Picard",
+            user=self.user_1002,
+            name="Jean-Luc Picard",
             character_id=random_id(),
             corp_id=2001,
             corp_name="United Federation of Planets",
             corp_ticker="UFP",
             alliance_id=3001,
             alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
         permission = AuthUtils.get_permission_by_name(perm="fleetpings.basic_access")
-        cls.user_1002 = AuthUtils.add_permissions_to_user(
+        self.user_1002 = AuthUtils.add_permissions_to_user(
             perms=[permission],
-            user=cls.user_1002,
+            user=self.user_1002,
         )
 
         # User can add srp (aasrp)
-        cls.user_1003 = AuthUtils.create_user(username="William Riker")
+        self.user_1003 = AuthUtils.create_user(
+            username="William Riker",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_1003,
+            user=self.user_1003,
             name="William Riker",
             character_id=random_id(),
             corp_id=2001,
@@ -74,14 +88,15 @@ class TestIndex(NoSocketsTestCase):
             corp_ticker="UFP",
             alliance_id=3001,
             alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
         permissions = [
             AuthUtils.get_permission_by_name(perm="fleetpings.basic_access"),
             AuthUtils.get_permission_by_name(perm="aasrp.create_srp"),
         ]
-        cls.user_1003 = AuthUtils.add_permissions_to_user(
+        self.user_1003 = AuthUtils.add_permissions_to_user(
             perms=permissions,
-            user=cls.user_1003,
+            user=self.user_1003,
         )
 
     def test_has_no_access(self):

@@ -35,7 +35,7 @@ class TestGetPingContextFromFormData(NoSocketsTestCase):
             "ping_channel": None,
             "webhook_embed_color": None,
             "fleet_type": "PvP",
-            "fleet_commander": "John Doe",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Alpha Fleet",
             "fleet_duration": "2 hours",
             "formup_location": "Jita",
@@ -74,7 +74,7 @@ class TestGetPingContextFromFormData(NoSocketsTestCase):
             "ping_channel": None,
             "webhook_embed_color": None,
             "fleet_type": "PvP",
-            "fleet_commander": "John Doe",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Alpha Fleet",
             "fleet_duration": "2 hours",
             "formup_location": "Jita",
@@ -110,7 +110,7 @@ class TestGetPingContextFromFormData(NoSocketsTestCase):
             "ping_channel": None,
             "webhook_embed_color": None,
             "fleet_type": "PvP",
-            "fleet_commander": "John Doe",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Alpha Fleet",
             "fleet_duration": "2 hours",
             "formup_location": "Jita",
@@ -146,7 +146,7 @@ class TestGetPingContextFromFormData(NoSocketsTestCase):
             "ping_channel": webhook.pk,
             "webhook_embed_color": "#FF5733",
             "fleet_type": "PvP",
-            "fleet_commander": "John Doe",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Alpha Fleet",
             "fleet_duration": "2 hours",
             "formup_location": "Jita",
@@ -181,7 +181,7 @@ class TestGetPingContextFromFormData(NoSocketsTestCase):
             "ping_channel": 999999,
             "webhook_embed_color": None,
             "fleet_type": "PvP",
-            "fleet_commander": "John Doe",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Alpha Fleet",
             "fleet_duration": "2 hours",
             "formup_location": "Jita",
@@ -215,7 +215,7 @@ class TestGetPingContextFromFormData(NoSocketsTestCase):
             "ping_channel": None,
             "webhook_embed_color": None,
             "fleet_type": "PvP",
-            "fleet_commander": "John Doe",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Alpha Fleet",
             "fleet_duration": "2 hours",
             "formup_location": "Jita",
@@ -255,12 +255,12 @@ class TestGetWebhookPingContext(NoSocketsTestCase):
         ping_context = {
             "ping_target": {
                 "group_id": 12345,
-                "group_name": "Test Group",
-                "at_mention": "@Test Group",
+                "group_name": "Starfleet",
+                "at_mention": "@Starfleet",
             },
             "is_pre_ping": False,
             "fleet_type": "PvP",
-            "fleet_commander": "John Doe",
+            "fleet_commander": "Jean-Luc Picard",
             "fleet_name": "Alpha Fleet",
             "formup_location": "Jita",
             "is_formup_now": True,
@@ -276,9 +276,9 @@ class TestGetWebhookPingContext(NoSocketsTestCase):
         }
         result = _get_webhook_ping_context(ping_context)
         self.assertIn(
-            "<@&12345> :: **PvP Fleet is up under John Doe**", result["header"]
+            "<@&12345> :: **PvP Fleet is up under Jean-Luc Picard**", result["header"]
         )
-        self.assertIn("**FC:** John Doe", result["content"])
+        self.assertIn("**FC:** Jean-Luc Picard", result["content"])
         self.assertIn("**Formup Time:** NOW", result["content"])
         self.assertIn(
             "**Ships / Doctrine:** Shield Doctrine ([Doctrine Link](http://example.com))",

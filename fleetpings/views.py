@@ -78,11 +78,20 @@ def index(request: WSGIRequest) -> HttpResponse:
         for module_name in ["aasrp", "allianceauth.srp"]
     )
 
+    webhook_group_ids = request.user.groups.values_list("pk", flat=True)
+    webhook_restriction = Webhook.restricted_to_group.through
+    allowed_webhook_ids = webhook_restriction.objects.filter(
+        group_id__in=webhook_group_ids
+    ).values_list("webhook_id", flat=True)
+    restricted_webhook_ids = webhook_restriction.objects.values_list(
+        "webhook_id",
+        flat=True,
+    )
+
     context = {
         "title": __title__,
         "webhooks_configured": Webhook.objects.filter(
-            Q(restricted_to_group__in=request.user.groups.all())
-            | Q(restricted_to_group__isnull=True),
+            Q(pk__in=allowed_webhook_ids) | ~Q(pk__in=restricted_webhook_ids),
             is_enabled=True,
         ).exists(),
         "site_url": settings.SITE_URL,

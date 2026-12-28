@@ -33,6 +33,8 @@ class TestModelsModuleImport(NoSocketsTestCase):
     def test_discord_service_false_does_not_import_discord_user(self):
         """
         Test that DiscordUser is not imported when Discord service detection is False.
+
+        :return:
         """
 
         # AA Fleet Pings
@@ -79,7 +81,7 @@ class TestDiscordPingTarget(NoSocketsTestCase):
         :rtype:
         """
 
-        group = Group.objects.create(name="Test Group")
+        group = Group.objects.create(name="Starfleet")
         discord_ping_target = DiscordPingTarget(name=group)
 
         with (
@@ -101,7 +103,7 @@ class TestDiscordPingTarget(NoSocketsTestCase):
         :rtype:
         """
 
-        group = Group.objects.create(name="Test Group")
+        group = Group.objects.create(name="Starfleet")
         discord_ping_target = DiscordPingTarget(name=group)
 
         with patch("fleetpings.models.discord_service_installed", return_value=False):
@@ -119,15 +121,18 @@ class TestDiscordPingTarget(NoSocketsTestCase):
         :rtype:
         """
 
-        group = Group.objects.create(name="Test Group")
+        group = Group.objects.create(name="Starfleet")
 
         discord_ping_target = DiscordPingTarget(name=group)
 
-        self.assertEqual(str(discord_ping_target), "Test Group")
+        self.assertEqual(str(discord_ping_target), "Starfleet")
 
     def test_synced_discord_ping_target_passes_model_clean(self):
         """
         Test that a synced Discord ping target passes model validation.
+
+        :return:
+        :rtype:
         """
 
         group = Group.objects.create(name="Starfleet Command")
@@ -142,6 +147,9 @@ class TestDiscordPingTarget(NoSocketsTestCase):
     def test_unsynced_discord_ping_target_fails_model_clean(self):
         """
         Test that model validation rejects an unsynced Discord group.
+
+        :return:
+        :rtype:
         """
 
         group = Group.objects.create(name="Defiant Crew")
@@ -162,6 +170,9 @@ class TestDiscordPingTarget(NoSocketsTestCase):
     def test_discord_link_error_fails_model_clean(self):
         """
         Test that model validation rejects a Discord link lookup failure.
+
+        :return:
+        :rtype:
         """
 
         group = Group.objects.create(name="Voyager Crew")
@@ -184,6 +195,9 @@ class TestDiscordPingTarget(NoSocketsTestCase):
     def test_saves_without_discord_id_when_discord_service_is_inactive(self):
         """
         Test that saving does not resolve or store a Discord role ID when the Discord service is inactive.
+
+        :return:
+        :rtype:
         """
 
         group = Group.objects.create(name="Enterprise Crew")
@@ -214,7 +228,7 @@ class TestGetDiscordGroupInfo(NoSocketsTestCase):
         :rtype:
         """
 
-        group = Group.objects.create(name="Test Group")
+        group = Group.objects.create(name="Starfleet")
 
         with patch("fleetpings.models.discord_service_installed", return_value=False):
             with self.assertRaises(ValidationError) as context:
@@ -256,7 +270,7 @@ class TestGetDiscordGroupInfo(NoSocketsTestCase):
         :rtype:
         """
 
-        group = Group.objects.create(name="Test Group")
+        group = Group.objects.create(name="Starfleet")
 
         with (
             patch("fleetpings.models.discord_service_installed", return_value=True),
@@ -274,8 +288,15 @@ class TestGetDiscordGroupInfo(NoSocketsTestCase):
             )
 
     def test_returns_discord_group_info_when_valid(self):
+        """
+        Test that the Discord group info is returned when valid.
+
+        :return:
+        """
+
         group = Group.objects.create(name="Synced Group")
         mock_discord_info = {"id": "12345"}
+
         with (
             patch("fleetpings.models.discord_service_installed", return_value=True),
             patch(

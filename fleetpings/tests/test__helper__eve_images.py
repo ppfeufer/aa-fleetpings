@@ -11,13 +11,12 @@ from fleetpings.helper.eve_images import get_character_portrait_from_evecharacte
 from fleetpings.tests import random_id
 
 
-class TestGetCharacterPortraitFromEvecharacter(NoSocketsTestCase):
+class TestGetCharacterPortraitFromEveCharacter(NoSocketsTestCase):
     """
     Test eve_images helper
     """
 
-    @classmethod
-    def setUpClass(cls) -> None:
+    def setUp(self) -> None:
         """
         Setup
 
@@ -25,11 +24,14 @@ class TestGetCharacterPortraitFromEvecharacter(NoSocketsTestCase):
         :rtype:
         """
 
-        super().setUpClass()
+        super().setUp()
 
-        cls.user_1001 = AuthUtils.create_user(username="Miles O'Brien")
+        self.user_1001 = AuthUtils.create_user(
+            username="Miles O'Brien",
+            disconnect_signals=True,
+        )
         AuthUtils.add_main_character_2(
-            user=cls.user_1001,
+            user=self.user_1001,
             name="Miles O'Brien",
             character_id=random_id(),
             corp_id=2001,
@@ -37,6 +39,7 @@ class TestGetCharacterPortraitFromEvecharacter(NoSocketsTestCase):
             corp_ticker="UFP",
             alliance_id=3001,
             alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
 
     def test_should_return_character_portrait_url(self):

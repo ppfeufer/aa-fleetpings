@@ -11,7 +11,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 # AA Fleet Pings
 from fleetpings import __app_name_useragent__, __github_url__, __version__
 from fleetpings.helper.discord_webhook import get_user_agent, ping_discord_webhook
-from fleetpings.tests import random_id
+from fleetpings.tests.fixtures.randomise import random_id
 
 
 class TestGetUserAgent(NoSocketsTestCase):

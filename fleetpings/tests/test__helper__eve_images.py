@@ -8,7 +8,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Fleet Pings
 from fleetpings.helper.eve_images import get_character_portrait_from_evecharacter
-from fleetpings.tests import random_id
+from fleetpings.tests.fixtures.randomise import random_id
 
 
 class TestGetCharacterPortraitFromEveCharacter(NoSocketsTestCase):

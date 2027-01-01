@@ -20,7 +20,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Fleet Pings
 import fleetpings.views as fleetpings_views
-from fleetpings.tests import random_id
+from fleetpings.tests.fixtures.randomise import random_id
 from fleetpings.views import (
     _create_optimer,
     _create_srp_link,

@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "fleetpings/js/fleetpings.min.js" type="module" %}
+{% with fleetpings_js="fleetpings/js/fleetpings.min.js" %}
+    <script src="{% static fleetpings_js %}" type="module"{% aa_sri fleetpings_js %}></script>
+{% endwith %}

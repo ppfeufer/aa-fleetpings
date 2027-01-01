@@ -10,7 +10,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Fleet Pings
 from fleetpings.models import Setting
-from fleetpings.tests import create_setting
+from fleetpings.tests.fixtures.models import create_setting
 
 
 class TestSetting(NoSocketsTestCase):

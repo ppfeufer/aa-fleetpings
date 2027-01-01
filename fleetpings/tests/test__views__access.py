@@ -15,7 +15,7 @@ from allianceauth.tests.auth_utils import AuthUtils
 from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Fleet Pings
-from fleetpings.tests import random_id
+from fleetpings.tests.fixtures.randomise import random_id
 
 
 class TestIndex(NoSocketsTestCase):
